@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Path to SCPSL_Data/Managed; override with -p:Managed=... -->
+    <Managed Condition="'$(Managed)' == ''">$(MSBuildThisFileDirectory)../../Public Beta 2/SCPSL_Data/Managed</Managed>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Augenzeuge</AssemblyName>
+    <RootNamespace>Augenzeuge</RootNamespace>
+    <Version>1.8.0</Version>
+    <!-- Both are built into the DLL. Different address: dotnet build -c Release -p:BackendUrl=https://... -->
+    <BackendUrl Condition="'$(BackendUrl)' == ''">http://127.0.0.1:8420</BackendUrl>
+    <BackendKeyFile Condition="'$(BackendKeyFile)' == ''">$(MSBuildThisFileDirectory)backend.pub</BackendKeyFile>
+    <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- Compile against the game's own Unity runtime libraries -->
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+    <NoCompilerStandardLib>true</NoCompilerStandardLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Managed)/Assembly-CSharp.dll;$(Managed)/Northwood.SCPSL.dll;$(Managed)/Northwood.Versioning.dll;$(Managed)/CommandSystem.Core.dll;$(Managed)/LabApi.dll;$(Managed)/Mirror.dll;$(Managed)/LiteNetLib4Mirror.dll;$(Managed)/BouncyCastle.Cryptography.dll" Private="false" />
+    <Reference Include="$(Managed)/UnityEngine.CoreModule.dll;$(Managed)/UnityEngine.UIElementsModule.dll;$(Managed)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(Managed)/System.Text.Json.dll;$(Managed)/System.Memory.dll;$(Managed)/Microsoft.Bcl.AsyncInterfaces.dll;$(Managed)/System.Net.Http.dll" Private="false" />
+    <Reference Include="$(Managed)/netstandard.dll;$(Managed)/mscorlib.dll;$(Managed)/System.dll;$(Managed)/System.Core.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BackendUrl</_Parameter1>
+      <_Parameter2>$(BackendUrl)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>BackendKey</_Parameter1>
+      <_Parameter2>$([System.IO.File]::ReadAllText('$(BackendKeyFile)').Trim())</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>
